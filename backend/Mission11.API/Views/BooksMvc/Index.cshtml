@@ -1,0 +1,56 @@
+@model IEnumerable<Mission11.API.Data.Book>
+
+@{
+    // Set the page title shown in the browser tab.
+    ViewData["Title"] = "Books (MVC Pagination Demo)";
+}
+
+<h1>Books (MVC Pagination Demo)</h1>
+
+<!--
+    Simple Bootstrap‑styled table that lists the current page of books.
+    The model is an IEnumerable<Book> passed in from BooksMvcController.
+-->
+<table class="table table-striped">
+    <thead>
+        <tr>
+            <th>Title</th>
+            <th>Author</th>
+            <th>Publisher</th>
+            <th>ISBN</th>
+            <th>Classification</th>
+            <th>Category</th>
+            <th>Pages</th>
+            <th>Price</th>
+        </tr>
+    </thead>
+    <tbody>
+    @foreach (var book in Model)
+    {
+        <tr>
+            <td>@book.Title</td>
+            <td>@book.Author</td>
+            <td>@book.Publisher</td>
+            <td>@book.ISBN</td>
+            <td>@book.Classification</td>
+            <td>@book.Category</td>
+            <td>@book.PageCount</td>
+            <td>@book.Price.ToString("C")</td>
+        </tr>
+    }
+    </tbody>
+</table>
+
+<!--
+    Use the custom PaginationTagHelper to build page links.
+    The values come from ViewBag, which the controller populates
+    based on the query string (page, pageSize, sort).
+-->
+<page-links page="@(ViewBag.Page)"
+            total-pages="@(ViewBag.TotalPages)"
+            page-size="@(ViewBag.PageSize)"
+            sort="@(ViewBag.Sort)"
+            controller="BooksMvc"
+            action="Index">
+</page-links>
+
