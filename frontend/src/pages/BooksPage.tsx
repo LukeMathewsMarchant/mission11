@@ -4,7 +4,7 @@ import { useCart } from '../cart/CartContext'
 import type { Book, BooksResponse, CategoryCount } from '../types'
 
 // Backend API base URL for local development.
-const apiBaseUrl = 'http://localhost:5050'
+const apiBaseUrl = 'https://is413-d7gee0dyhphnfye4.canadacentral-01.azurewebsites.net'
 
 // Main catalog page:
 // - category filtering

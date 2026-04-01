@@ -66,3 +66,4 @@
 /Users/lukemarchant/Desktop/mission11/backend/Mission11.API/obj/Debug/net10.0/Mission11.API.genruntimeconfig.cache
 /Users/lukemarchant/Desktop/mission11/backend/Mission11.API/obj/Debug/net10.0/ref/Mission11.API.dll
 /Users/lukemarchant/Desktop/mission11/backend/Mission11.API/obj/Debug/net10.0/Mission11.API.sourcelink.json
+/Users/lukemarchant/Desktop/mission11/backend/Mission11.API/bin/Debug/net10.0/Bookstore.sqlite

@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react'
 import type { Book, BooksResponse } from '../types'
 
-const apiBaseUrl = 'http://localhost:5050'
+const apiBaseUrl = 'https://is413-d7gee0dyhphnfye4.canadacentral-01.azurewebsites.net'
 
 export function AdminPage() {
   const [books, setBooks] = useState<Book[]>([])
