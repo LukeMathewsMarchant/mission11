@@ -8,6 +8,10 @@ public interface IBookRepository
     // Returns an IQueryable so callers can apply filtering, sorting,
     // and pagination using LINQ before the query is sent to the database.
     IQueryable<Book> GetBooks();
+
+    void AddBook(Book book);
+    void UpdateBook(Book book);
+    void DeleteBook(Book book);
 }
 
 

@@ -90,6 +90,44 @@ public class BooksController(IBookRepository repository) : ControllerBase
 
         return Ok(categories);
     }
+
+    // POST /api/books
+    // Creates a new book
+    [HttpPost]
+    public ActionResult<Book> CreateBook(Book book)
+    {
+        _repository.AddBook(book);
+        return Ok(book);
+    }
+
+    // PUT /api/books/{id}
+    // Updates an existing book
+    [HttpPut("{id}")]
+    public IActionResult UpdateBook(int id, Book book)
+    {
+        if (id != book.BookId)
+        {
+            return BadRequest("Book ID mismatch");
+        }
+
+        _repository.UpdateBook(book);
+        return NoContent();
+    }
+
+    // DELETE /api/books/{id}
+    // Deletes an existing book
+    [HttpDelete("{id}")]
+    public IActionResult DeleteBook(int id)
+    {
+        var book = _repository.GetBooks().FirstOrDefault(b => b.BookId == id);
+        if (book == null)
+        {
+            return NotFound();
+        }
+
+        _repository.DeleteBook(book);
+        return NoContent();
+    }
 }
 
 

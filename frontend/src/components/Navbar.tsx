@@ -17,6 +17,9 @@ export function Navbar() {
         </Link>
 
         <div className="d-flex align-items-center gap-2">
+          <Link className="btn btn-outline-light btn-sm" to="/adminbooks">
+            Admin
+          </Link>
           <Link className="btn btn-outline-light btn-sm" to="/">
             Books
           </Link>
